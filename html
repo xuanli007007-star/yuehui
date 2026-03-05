@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨尔本假面 | 城市盲盒约会</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #E0E0E0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .accent-color {
+            color: #D4AF37; /* 高级暗金色 */
+        }
+        .bg-accent {
+            background-color: #D4AF37;
+        }
+        .bg-accent:hover {
+            background-color: #C19B2E;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <header class="p-6 text-center border-b border-gray-800">
+        <h1 class="text-3xl font-bold tracking-widest accent-color">CAFE ROULETTE</h1>
+        <p class="text-sm mt-2 text-gray-400">墨尔本首个线下「盲盒接头」企划</p>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-6 text-center">
+        <h2 class="text-2xl md:text-4xl font-semibold mb-4 leading-snug">
+            厌倦了无聊的左滑右滑？<br>
+            来一场<span class="accent-color">电影般的现实相遇</span>。
+        </h2>
+        <p class="text-gray-400 mb-8 max-w-md">
+            支付 $39.9，获取一个坐标、一个接头暗号、以及一份已买单的双人下午茶。对方是谁？去了才知道。
+        </p>
+
+        <div class="bg-gray-900 p-8 rounded-xl shadow-2xl w-full max-w-md border border-gray-800 text-left">
+            <h3 class="text-xl font-medium mb-6 text-center border-b border-gray-700 pb-4">定制你的盲盒</h3>
+            
+            <form id="blindBoxForm" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">我是</label>
+                    <select id="myGender" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-yellow-600">
+                        <option value="male">男生 (Boy)</option>
+                        <option value="female">女生 (Girl)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">想遇到</label>
+                    <select id="lookingFor" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-yellow-600">
+                        <option value="female">女生 (Girl)</option>
+                        <option value="male">男生 (Boy)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">我的隐藏属性是</label>
+                    <select id="myVibe" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-yellow-600">
+                        <option value="coffee">重度咖啡依赖者</option>
+                        <option value="outdoor">周末喜欢往外跑</option>
+                        <option value="art">看展/文艺青年</option>
+                        <option value="foodie">深夜觅食达人</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="submitForm()" class="w-full bg-accent text-black font-bold text-lg rounded-lg py-4 mt-4 shadow-lg transition duration-300">
+                    支付 $39.9 开启盲盒
+                </button>
+                <p class="text-xs text-gray-500 text-center mt-3">包含线下指定咖啡馆双人套餐权益</p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="p-6 text-center text-gray-600 text-xs border-t border-gray-800 mt-auto">
+        <p>100% 真实墨尔本线下商家合作 | 匹配失败全额退款</p>
+        <p class="mt-2">© 2026 Cafe Roulette Melbourne. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function submitForm() {
+            const gender = document.getElementById('myGender').value;
+            const lookingFor = document.getElementById('lookingFor').value;
+            const vibe = document.getElementById('myVibe').value;
+            
+            // 这里原本应该跳转到支付网关，我们先用弹窗模拟
+            alert(`匹配信息记录成功！\n\n你是: ${gender}\n想找: ${lookingFor}\n属性: ${vibe}\n\n接下来将跳转至 Stripe 支付页面收取 $39.9...`);
+            
+            // 真实商业环境中，这里会填入你的 Stripe Payment Link 
+            // window.location.href = "https://buy.stripe.com/你的专属支付链接";
+        }
+    </script>
+</body>
+</html>
